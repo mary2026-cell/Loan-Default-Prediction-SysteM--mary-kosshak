@@ -21,6 +21,7 @@ def load_model():
     return model, model_columns
 
 model, model_columns = load_model()
+
 # Expected columns used during model training
 expected_columns = [
     'Age',
@@ -49,7 +50,10 @@ expected_columns = [
     'HasCoSigner_Yes'
 ]
 
-# Page styling
+# ==========================================
+# PAGE STYLING
+# ==========================================
+
 st.markdown("""
 <style>
 .stApp {
@@ -75,7 +79,10 @@ div.stButton > button:hover {
 </style>
 """, unsafe_allow_html=True)
 
-# Header
+# ==========================================
+# HEADER
+# ==========================================
+
 st.title("🏦 Loan Default Prediction System")
 
 st.write(
@@ -85,8 +92,12 @@ st.write(
 
 st.divider()
 
-# Sidebar
+# ==========================================
+# SIDEBAR
+# ==========================================
+
 st.sidebar.title("About This Project")
+
 st.sidebar.write(
     "This project uses a Random Forest classification model "
     "to predict loan default risk."
@@ -97,12 +108,16 @@ st.sidebar.info(
     "to view the model's result."
 )
 
-# Applicant information
+# ==========================================
+# APPLICANT INFORMATION
+# ==========================================
+
 st.subheader("Applicant Information")
 
 col1, col2 = st.columns(2)
 
 with col1:
+
     age = st.number_input(
         "Age",
         min_value=18,
@@ -154,6 +169,7 @@ with col1:
     )
 
 with col2:
+
     dti_ratio = st.number_input(
         "Debt-to-Income Ratio",
         min_value=0.0,
@@ -198,7 +214,10 @@ with col2:
 
 st.divider()
 
-# Prediction button
+# ==========================================
+# PREDICTION
+# ==========================================
+
 if st.button("Predict Loan Default"):
 
     # Collect applicant information
@@ -221,6 +240,7 @@ if st.button("Predict Loan Default"):
         "HasCoSigner": has_cosigner
     }
 
+    # Convert information into a DataFrame
     input_df = pd.DataFrame([input_data])
 
     # Convert categorical information into numerical columns
@@ -229,14 +249,11 @@ if st.button("Predict Loan Default"):
         drop_first=True
     )
 
-    # Match the training columns
-input_encoded = input_encoded.reindex(
-    columns=expected_columns,
-    fill_value=0
-)
-
-    # Predict Button
-if st.button("Predict"):
+    # Match the columns used during model training
+    input_encoded = input_encoded.reindex(
+        columns=expected_columns,
+        fill_value=0
+    )
 
     # Make prediction
     prediction = model.predict(input_encoded)[0]
@@ -244,14 +261,24 @@ if st.button("Predict"):
     # Get probability
     probability = model.predict_proba(input_encoded)[0][1]
 
+    # Display results
     st.subheader("Prediction Result")
 
     if prediction == 1:
-        st.error("⚠️ High Risk: The model predicts loan default.")
-    else:
-        st.success("✅ Lower Risk: The model predicts no loan default.")
 
-    st.write(f"Default Probability: {probability * 100:.2f}%")
+        st.error(
+            "⚠️ High Risk: The model predicts loan default."
+        )
+
+    else:
+
+        st.success(
+            "✅ Lower Risk: The model predicts no loan default."
+        )
+
+    # Display default probability
+    st.write(
+        f"Default Probability: {probability * 100:.2f}%"
     )
 
     st.progress(float(probability))
@@ -261,7 +288,10 @@ if st.button("Predict"):
         "not a guarantee of what will happen."
     )
 
-# Footer
+# ==========================================
+# FOOTER
+# ==========================================
+
 st.divider()
 
 st.caption(
@@ -272,3 +302,15 @@ st.caption(
     "Educational demonstration only. This prediction should not be "
     "used as the sole basis for real lending decisions."
 )
+
+
+  
+
+
+
+
+
+
+
+ 
+    
