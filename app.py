@@ -235,6 +235,8 @@ input_encoded = input_encoded.reindex(
     fill_value=0
 )
 
+    if st.button("Predict"):
+
     # Make prediction
     prediction = model.predict(input_encoded)[0]
 
