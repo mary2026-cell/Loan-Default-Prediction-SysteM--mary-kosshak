@@ -235,7 +235,8 @@ input_encoded = input_encoded.reindex(
     fill_value=0
 )
 
-    if st.button("Predict"):
+    # Predict Button
+if st.button("Predict"):
 
     # Make prediction
     prediction = model.predict(input_encoded)[0]
@@ -250,9 +251,7 @@ input_encoded = input_encoded.reindex(
     else:
         st.success("✅ Lower Risk: The model predicts no loan default.")
 
-    st.metric(
-        label="Predicted Default Probability",
-        value=f"{probability * 100:.2f}%"
+    st.write(f"Default Probability: {probability * 100:.2f}%")
     )
 
     st.progress(float(probability))
